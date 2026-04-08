@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digital Nomad Health Insurance Index 2026</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap');
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Inter',sans-serif;background:#07090f;color:#e2e8f0;min-height:100vh;padding:16px}
+
+  /* ── HEADER ── */
+  .header{text-align:center;padding:32px 24px 22px;background:linear-gradient(135deg,#0f2027 0%,#203a43 50%,#2c5364 100%);border-radius:20px;margin-bottom:20px;position:relative;overflow:hidden}
+  .header::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 60% 40%,rgba(56,189,248,.12) 0%,transparent 65%);pointer-events:none}
+  .header h1{font-size:clamp(16px,3.2vw,28px);font-weight:900;background:linear-gradient(90deg,#38bdf8,#818cf8,#34d399);-webkit-background-clip:text;-webkit-text-fill-color:transparent;position:relative;z-index:1;letter-spacing:-.3px}
+  .header .sub1{font-size:11px;color:rgba(255,255,255,.55);margin-top:6px;text-transform:uppercase;letter-spacing:2px;position:relative;z-index:1}
+  .header .sub2{font-size:11px;color:rgba(255,255,255,.35);margin-top:6px;position:relative;z-index:1}
+
+  /* ── INSURER ALERT ── */
+  .ins-box{background:linear-gradient(135deg,rgba(56,189,248,.1),rgba(129,140,248,.08));border:1px solid rgba(56,189,248,.3);border-radius:14px;padding:14px 18px;margin-bottom:18px;display:flex;gap:12px;align-items:flex-start}
+  .ins-box .icon{font-size:22px;flex-shrink:0;margin-top:2px}
+  .ins-box h3{font-size:12px;font-weight:700;color:#7dd3fc;margin-bottom:5px}
+  .ins-box p{font-size:10.5px;color:rgba(255,255,255,.6);line-height:1.6}
+
+  /* ── CONFLICT ALERT ── */
+  .conflict-box{background:linear-gradient(135deg,rgba(239,68,68,.12),rgba(251,146,60,.08));border:1px solid rgba(239,68,68,.35);border-radius:14px;padding:13px 18px;margin-bottom:18px;display:flex;gap:12px;align-items:flex-start}
+  .conflict-box .icon{font-size:20px;flex-shrink:0;margin-top:2px}
+  .conflict-box h3{font-size:11.5px;font-weight:700;color:#fca5a5;margin-bottom:4px}
+  .conflict-box p{font-size:10px;color:rgba(255,255,255,.55);line-height:1.55}
+
+  /* ── KPI STRIP ── */
+  .kpi-strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-bottom:18px}
+  .kpi{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:12px;text-align:center}
+  .kpi-num{font-size:22px;font-weight:900;color:#38bdf8}
+  .kpi-lbl{font-size:9px;color:rgba(255,255,255,.38);margin-top:3px;line-height:1.3}
+  .kpi.green .kpi-num{color:#34d399}
+  .kpi.purple .kpi-num{color:#a78bfa}
+  .kpi.orange .kpi-num{color:#fb923c}
+  .kpi.red .kpi-num{color:#f87171}
+
+  /* ── LEGEND ── */
+  .legend{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:16px}
+  .legend-item{display:flex;align-items:center;gap:6px;font-size:10px;color:rgba(255,255,255,.55);background:rgba(255,255,255,.04);padding:4px 12px;border-radius:20px;border:1px solid rgba(255,255,255,.06)}
+  .ld{width:10px;height:10px;border-radius:2px;flex-shrink:0}
+
+  /* ── SEARCH & FILTERS ── */
+  .search-wrap{display:flex;justify-content:center;margin-bottom:14px}
+  .search-input{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:30px;padding:8px 20px;color:#fff;font-size:12px;font-family:'Inter',sans-serif;width:100%;max-width:420px;outline:none;transition:border-color .2s}
+  .search-input::placeholder{color:rgba(255,255,255,.25)}
+  .search-input:focus{border-color:#38bdf8}
+
+  .filter-section{margin-bottom:14px}
+  .filter-label{font-size:9px;color:rgba(255,255,255,.28);text-transform:uppercase;letter-spacing:1.8px;margin-bottom:7px;text-align:center}
+  .filter-bar{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin-bottom:7px}
+  .fb{padding:5px 13px;border-radius:20px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03);color:rgba(255,255,255,.55);font-size:10px;font-weight:600;cursor:pointer;transition:all .2s;font-family:'Inter',sans-serif}
+  .fb:hover,.fb.active{background:rgba(56,189,248,.18);border-color:#38bdf8;color:#fff}
+  .fb.ins.active{background:rgba(52,211,153,.18);border-color:#34d399;color:#d1fae5}
+  .fb.danger.active{background:rgba(239,68,68,.18);border-color:#ef4444;color:#fecaca}
+  .fb.opp.active{background:rgba(167,139,250,.18);border-color:#a78bfa;color:#ede9fe}
+
+  /* ── SORT ── */
+  .sort-bar{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin-bottom:12px;align-items:center}
+  .sort-lbl{font-size:9px;color:rgba(255,255,255,.28);padding:0 6px}
+  .sb{padding:4px 11px;border-radius:14px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03);color:rgba(255,255,255,.45);font-size:9.5px;font-weight:600;cursor:pointer;transition:all .2s;font-family:'Inter',sans-serif}
+  .sb:hover,.sb.active{background:rgba(52,211,153,.15);border-color:#34d399;color:#6ee7b7}
+
+  /* ── RESULTS ── */
+  .results-count{text-align:center;font-size:10px;color:rgba(255,255,255,.28);margin-bottom:12px}
+
+  /* ── GRID ── */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(285px,1fr));gap:11px;margin-bottom:26px}
+
+  /* ── CARD ── */
+  .card{background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:13px;transition:transform .18s,box-shadow .18s,border-color .18s;position:relative}
+  .card:hover{transform:translateY(-2px);box-shadow:0 10px 40px rgba(0,0,0,.45);border-color:rgba(56,189,248,.25)}
+  .card.conflict-card{border-color:rgba(239,68,68,.28);background:rgba(239,68,68,.04)}
+  .card.conflict-card:hover{border-color:rgba(239,68,68,.45)}
+  .card.high-opp{border-color:rgba(52,211,153,.22);background:rgba(52,211,153,.03)}
+  .card.high-opp:hover{border-color:rgba(52,211,153,.4)}
+
+  /* tier border */
+  .t1{border-left:3px solid #fbbf24}
+  .t2{border-left:3px solid #94a3b8}
+  .t3{border-left:3px solid #92400e}
+  .t4{border-left:3px solid #374151}
+  .t5{border-left:3px solid #7f1d1d}
+
+  /* ── CARD HEADER ── */
+  .card-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:9px;gap:8px}
+  .rank-flag{display:flex;align-items:center;gap:7px;flex:1;min-width:0}
+  .rank{font-size:10px;font-weight:700;color:rgba(255,255,255,.28);width:24px;flex-shrink:0}
+  .flag{font-size:19px;flex-shrink:0}
+  .dest-info{min-width:0}
+  .dest-name{font-size:13px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .dest-country{font-size:10px;color:rgba(255,255,255,.38)}
+
+  /* ── SCORE BADGE ── */
+  .badges{display:flex;gap:5px;flex-shrink:0;align-items:flex-start}
+  .score-badge{display:flex;flex-direction:column;align-items:center;border-radius:8px;padding:4px 8px;min-width:40px}
+  .sb-main{background:rgba(56,189,248,.1);border:1px solid rgba(56,189,248,.2)}
+  .sb-main .sn{color:#38bdf8}
+  .sb-opp{background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.2)}
+  .sb-opp .sn{color:#34d399}
+  .sn{font-size:17px;font-weight:900;line-height:1}
+  .sl{font-size:7.5px;color:rgba(255,255,255,.32);text-transform:uppercase;letter-spacing:.4px;margin-top:1px}
+  .score-badge.danger-badge{background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.25)}
+  .score-badge.danger-badge .sn{color:#f87171}
+
+  /* ── CONFLICT / MAND TAG ── */
+  .tag-strip{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px}
+  .pill{display:inline-flex;align-items:center;gap:3px;font-size:8px;padding:2px 7px;border-radius:8px;font-weight:700;letter-spacing:.3px;text-transform:uppercase}
+  .pill-conflict{background:rgba(239,68,68,.15);color:#fca5a5;border:1px solid rgba(239,68,68,.28)}
+  .pill-mandatory{background:rgba(52,211,153,.13);color:#6ee7b7;border:1px solid rgba(52,211,153,.25)}
+  .pill-optional{background:rgba(148,163,184,.1);color:#94a3b8;border:1px solid rgba(148,163,184,.18)}
+  .pill-highpop{background:rgba(167,139,250,.13);color:#c4b5fd;border:1px solid rgba(167,139,250,.25)}
+  .pill-lowpop{background:rgba(71,85,105,.2);color:#64748b;border:1px solid rgba(71,85,105,.3)}
+
+  /* ── METRICS ROW ── */
+  .metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-bottom:8px}
+  .metric{text-align:center;background:rgba(255,255,255,.03);border-radius:7px;padding:5px 2px}
+  .mi{font-size:10px}
+  .mv{font-size:10px;font-weight:700;color:#fff;display:block;line-height:1.2;margin-top:1px}
+  .ml{font-size:7.5px;color:rgba(255,255,255,.28);display:block;margin-top:1px}
+
+  /* ── BAR CHART ── */
+  .bars{display:flex;flex-direction:column;gap:4px;margin-bottom:8px}
+  .bar-row{display:flex;align-items:center;gap:5px}
+  .bl{width:60px;color:rgba(255,255,255,.42);font-size:8px;flex-shrink:0}
+  .bt{flex:1;height:4px;background:rgba(255,255,255,.06);border-radius:2px;overflow:hidden}
+  .bf{height:100%;border-radius:2px;transition:width .6s}
+  .bv{width:22px;text-align:right;font-size:8px;font-weight:700;color:rgba(255,255,255,.38)}
+
+  /* ── EXPAT BAR ── */
+  .expat-section{background:rgba(167,139,250,.06);border:1px solid rgba(167,139,250,.12);border-radius:8px;padding:7px 9px;margin-bottom:7px;display:flex;align-items:center;gap:8px}
+  .expat-label{font-size:8.5px;color:rgba(255,255,255,.4);flex-shrink:0;width:70px}
+  .expat-bar-wrap{flex:1;display:flex;flex-direction:column;gap:3px}
+  .expat-bar-bg{height:6px;background:rgba(255,255,255,.06);border-radius:3px;overflow:hidden}
+  .expat-bar-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,#818cf8,#a78bfa)}
+  .expat-num{font-size:10px;font-weight:700;color:#a78bfa;flex-shrink:0}
+
+  /* ── TAGS ── */
+  .tags{display:flex;flex-wrap:wrap;gap:3px;margin-bottom:6px}
+  .tag{font-size:8px;padding:2px 6px;border-radius:7px;font-weight:600}
+  .tv{background:rgba(56,189,248,.12);color:#7dd3fc}
+  .ti{background:rgba(52,211,153,.12);color:#6ee7b7}
+  .tn{background:rgba(251,191,36,.12);color:#fde68a}
+  .tw{background:rgba(244,114,182,.12);color:#f9a8d4}
+  .tdanger{background:rgba(239,68,68,.12);color:#fca5a5}
+
+  /* ── NOTE ── */
+  .card-note{font-size:8.5px;color:rgba(255,255,255,.36);line-height:1.45;font-style:italic}
+
+  /* ── INSURER INSIGHT BOX ── */
+  .insurer-insight{background:rgba(56,189,248,.06);border-left:2px solid rgba(56,189,248,.35);padding:6px 9px;border-radius:0 7px 7px 0;margin-top:7px}
+  .insurer-insight p{font-size:8.5px;color:rgba(56,189,248,.8);line-height:1.45}
+  .insurer-insight strong{color:#38bdf8}
+
+  /* ── FOOTER ── */
+  .footer{background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.055);border-radius:14px;padding:18px 22px;margin-top:8px}
+  .footer h3{font-size:10px;text-transform:uppercase;letter-spacing:2px;color:rgba(255,255,255,.3);margin-bottom:12px;text-align:center}
+  .footer-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin-bottom:14px}
+  .footer-item{display:flex;align-items:flex-start;gap:7px;font-size:9.5px;color:rgba(255,255,255,.5);line-height:1.4}
+  .fi{font-size:14px;flex-shrink:0}
+  .footer-note{font-size:8px;color:rgba(255,255,255,.18);text-align:center;line-height:1.55;border-top:1px solid rgba(255,255,255,.05);padding-top:12px}
+  .opp-legend{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;background:rgba(52,211,153,.04);border:1px solid rgba(52,211,153,.1);border-radius:10px;padding:12px;margin-bottom:14px}
+  .opp-item{font-size:9px;color:rgba(255,255,255,.5);display:flex;align-items:center;gap:6px}
+  .opp-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>🏥 Digital Nomad Health Insurance Index 2026</h1>
+  <div class="sub1">Insurer Decision Tool · 100 Countries · 11 Criteria</div>
+  <div class="sub2">Market Opportunity · Mandatory Coverage · Expat Population · Conflict Risk · Cost of Life</div>
+</div>
+
+<div class="ins-box">
+  <span class="icon">🔍</span>
+  <div>
+    <h3>INSURER PERSPECTIVE — How to read this dashboard</h3>
+    <p>
+      <strong>Market Opportunity Score</strong> (green badge) = composite index weighing expat population size, mandatory health insurance requirement, country safety, healthcare quality, and nomad community activity.
+      A high Opportunity Score signals a market where insurance is both <em>needed</em> and <em>sellable</em>.
+      <strong>Mandatory = YES</strong> means the destination visa or permit legally requires proof of health insurance — instant demand signal.
+      <strong>Expat population</strong> is the estimated annual digital nomad flow for 2026.
+      <strong>Recommended strategy:</strong> Prioritize countries where (1) mandatory = YES, (2) expat pop &gt; 5,000, (3) safety ≥ 7/10, and (4) healthcare quality allows reimbursable network. Filter by <em>"Insurer Priority"</em> to see top targets.
+    </p>
+  </div>
+</div>
+
+<div class="conflict-box">
+  <span class="icon">⚠️</span>
+  <div>
+    <h3>GEOPOLITICAL ALERT — Middle East & Active Conflict Zones — April 2026</h3>
+    <p>
+      <strong>Gaza/Israel:</strong> Active conflict — DO NOT COVER (force majeure, uninsurable). &nbsp;
+      <strong>Lebanon:</strong> Post-war 2024, unstable — extreme risk premium required. &nbsp;
+      <strong>Yemen:</strong> Active war — EXCLUSION zone. &nbsp;
+      <strong>Sudan:</strong> Civil war since 2023 — EXCLUSION zone. &nbsp;
+      <strong>Myanmar:</strong> Military junta, civil war — EXCLUSION. &nbsp;
+      <strong>UAE/Qatar/Bahrain/Kuwait:</strong> Scores adjusted -7 to -15 for regional spillover risk despite strong internal security. Consider war clauses and evacuation riders.
+    </p>
+  </div>
+</div>
+
+<div class="kpi-strip">
+  <div class="kpi"><div class="kpi-num">100</div><div class="kpi-lbl">Countries Analyzed</div></div>
+  <div class="kpi green"><div class="kpi-num">31</div><div class="kpi-lbl">Mandatory Health Ins. Required</div></div>
+  <div class="kpi purple"><div class="kpi-num">~580K</div><div class="kpi-lbl">Est. Total Nomad Expats 2026</div></div>
+  <div class="kpi orange"><div class="kpi-num">47</div><div class="kpi-lbl">Countries with DN Visa</div></div>
+  <div class="kpi red"><div class="kpi-num">10</div><div class="kpi-lbl">Conflict / High-Risk Zones</div></div>
+  <div class="kpi"><div class="kpi-num">~$1,400</div><div class="kpi-lbl">Median Monthly Cost of Life</div></div>
+</div>
+
+<div class="legend">
+  <div class="legend-item"><div class="ld" style="background:#fbbf24"></div>🥇 Elite Score 85+</div>
+  <div class="legend-item"><div class="ld" style="background:#94a3b8"></div>🥈 Strong 70–84</div>
+  <div class="legend-item"><div class="ld" style="background:#92400e"></div>🥉 Good 55–69</div>
+  <div class="legend-item"><div class="ld" style="background:#374151"></div>⚪ Emerging 35–54</div>
+  <div class="legend-item"><div class="ld" style="background:#7f1d1d"></div>🔴 Risk / Avoid &lt;35</div>
+  <div class="legend-item"><div class="ld" style="background:#34d399;border-radius:50%"></div>💚 High Insurer Opportunity</div>
+</div>
+
+<div class="search-wrap">
+  <input class="search-input" type="text" id="searchInput" placeholder="🔍  Search country or city..." oninput="applyFilters()">
+</div>
+
+<div class="filter-section">
+  <div class="filter-label">Region</div>
+  <div class="filter-bar" id="regionBar">
+    <button class="fb active" onclick="setF('region','all',this)">🌐 All</button>
+    <button class="fb" onclick="setF('region','europe',this)">🇪🇺 Europe</button>
+    <button class="fb" onclick="setF('region','asia',this)">🌏 Asia</button>
+    <button class="fb" onclick="setF('region','latam',this)">🌎 Latam</button>
+    <button class="fb" onclick="setF('region','africa',this)">🌍 Africa</button>
+    <button class="fb" onclick="setF('region','me',this)">🕌 Middle East</button>
+    <button class="fb" onclick="setF('region','pacific',this)">🌊 Pacific</button>
+    <button class="fb" onclick="setF('region','carib',this)">🏝️ Caribbean</button>
+  </div>
+  <div class="filter-label">Insurer Filters</div>
+  <div class="filter-bar" id="quickBar">
+    <button class="fb active" onclick="setF('quick','all',this)">All Countries</button>
+    <button class="fb ins" onclick="setF('quick','priority',this)">🎯 Insurer Priority</button>
+    <button class="fb ins" onclick="setF('quick','mandatory',this)">✅ Mandatory Insurance</button>
+    <button class="fb opp" onclick="setF('quick','highpop',this)">👥 Expats &gt;5,000</button>
+    <button class="fb opp" onclick="setF('quick','mega',this)">🔥 Expats &gt;15,000</button>
+    <button class="fb" onclick="setF('quick','budget',this)">💚 Low Cost &lt;$1,200/m</button>
+    <button class="fb" onclick="setF('quick','premium',this)">💎 Elite Score 85+</button>
+    <button class="fb" onclick="setF('quick','safe',this)">🔒 Security 80+</button>
+    <button class="fb danger" onclick="setF('quick','conflict',this)">🚨 Conflict Zones</button>
+  </div>
+</div>
+
+<div class="sort-bar">
+  <span class="sort-lbl">Sort by:</span>
+  <button class="sb active" onclick="sortBy('rank',this)">🏆 Rank</button>
+  <button class="sb" onclick="sortBy('opp',this)">🎯 Opportunity</button>
+  <button class="sb" onclick="sortBy('expat',this)">👥 Expat Pop ↓</button>
+  <button class="sb" onclick="sortBy('cost',this)">💰 Cost ↑</button>
+  <button class="sb" onclick="sortBy('security',this)">🔒 Security</button>
+  <button class="sb" onclick="sortBy('health',this)">🏥 Healthcare</button>
+  <button class="sb" onclick="sortBy('score',this)">⭐ Score</button>
+</div>
+
+<div class="results-count" id="resultsCount">100 countries displayed</div>
+<div class="grid" id="cardGrid"></div>
+
+<div class="footer">
+  <h3>📋 Evaluation Criteria & Scoring Methodology</h3>
+
+  <div class="opp-legend">
+    <div class="opp-item"><div class="opp-dot" style="background:#34d399"></div><strong>Opportunity 80+</strong> — Priority market for insurers</div>
+    <div class="opp-item"><div class="opp-dot" style="background:#38bdf8"></div><strong>Opportunity 60–79</strong> — Strong secondary market</div>
+    <div class="opp-item"><div class="opp-dot" style="background:#818cf8"></div><strong>Opportunity 40–59</strong> — Niche / emerging market</div>
+    <div class="opp-item"><div class="opp-dot" style="background:#6b7280"></div><strong>Opportunity &lt;40</strong> — Low priority / high risk</div>
+    <div class="opp-item"><div class="opp-dot" style="background:#fbbf24"></div><strong>Mandatory = YES</strong> — Immediate demand (visa requirement)</div>
+    <div class="opp-item"><div class="opp-dot" style="background:#ef4444"></div><strong>Conflict zones</strong> — Exclusion / war clause required</div>
+  </div>
+
+  <div class="footer-grid">
+    <div class="footer-item"><span class="fi">🔒</span><span><strong>Security (×2)</strong> — GPI 2025, crime index, political stability, active conflicts</span></div>
+    <div class="footer-item"><span class="fi">⚔️</span><span><strong>Geopolitics</strong> — Wars, regional tensions, terrorism index, MAEE travel advisories</span></div>
+    <div class="footer-item"><span class="fi">💰</span><span><strong>Cost of Life</strong> — Rent + food + transport + leisure per month (USD)</span></div>
+    <div class="footer-item"><span class="fi">⚡</span><span><strong>Internet</strong> — Speedtest Global 2025, 4G/5G coverage, reliability</span></div>
+    <div class="footer-item"><span class="fi">🏥</span><span><strong>Healthcare Quality</strong> — Hospital quality, emergency access, hygiene standards</span></div>
+    <div class="footer-item"><span class="fi">🩺</span><span><strong>Mandatory Insurance</strong> — Visa/permit legally requires proof of health insurance</span></div>
+    <div class="footer-item"><span class="fi">👥</span><span><strong>Expat Population</strong> — Estimated annual digital nomad flow 2026 (insurable base)</span></div>
+    <div class="footer-item"><span class="fi">🛂</span><span><strong>Visa DN</strong> — Dedicated DN visa, duration, e-visa, renewal ease</span></div>
+    <div class="footer-item"><span class="fi">🎯</span><span><strong>Opportunity Score</strong> — Composite: expat pop + mandatory + safety + healthcare + community</span></div>
+    <div class="footer-item"><span class="fi">☀️</span><span><strong>Quality of Life</strong> — Climate, pollution, air connectivity, internet freedom</span></div>
+    <div class="footer-item"><span class="fi">🌐</span><span><strong>Nomad Community</strong> — Co-working spaces, meetups, Nomad List activity score</span></div>
+  </div>
+
+  <div class="footer-note">
+    ⚠️ Indicative data 2026 — Sources: Global Peace Index 2025 · Nomad List · Speedtest Global Index · WHO Health Systems · MAEE Travel Advisories · HelloSafe · Perplexity AI Research · Nomad community field data<br>
+    Always verify official entry conditions before coverage decisions. Middle East scores adjusted per geopolitical situation as of 01/04/2026.<br>
+    <strong>Insurer Disclaimer:</strong> War zones, active conflicts and countries under OFAC/UN sanctions may require specific policy exclusions or war riders. Consult compliance team before underwriting.
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════
+// DATA — 100 COUNTRIES
+// Fields: rank, flag, name, country, region, score, cost, internet, security, health, visa,
+//         nomad, weather, hasConflict, hasDNVisa, mandatory, expat, tags, note, insight
+// Opportunity score computed dynamically
+// ═══════════════════════════════════════════════
+const D = [
+  {rk:1,fl:'🇵🇹',nm:'Lisbon',cy:'Portugal',rg:'europe',sc:91,co:2000,in:92,se:90,he:88,vi:95,no:95,we:85,cf:false,dv:true,mand:true,expat:15000,tg:['D8/D7 Visa','100+ Mbps','Ins. Required','EU Hub'],nt:'DN visa D8 mandatory insurance. EU startup hub. PR after 5 yrs. GMT-compatible worldwide.',ins:'🎯 High priority market: 15K nomads, mandatory insurance, excellent healthcare network, strong reimbursement potential.'},
+  {rk:2,fl:'🇪🇸',nm:'Barcelona',cy:'Spain',rg:'europe',sc:85,co:2400,in:95,se:85,he:92,vi:90,no:88,we:92,cf:false,dv:true,mand:true,expat:35000,tg:['DN Visa EU','300 Mbps','Ins. Required','Beckham Law'],nt:'Beckham Law 0% foreign income tax. Largest EU nomad market. Mandatory health ins. for DN visa.',ins:'🎯 Top priority: largest expat base (35K), mandatory insurance, excellent healthcare infrastructure.'},
+  {rk:3,fl:'🇹🇭',nm:'Chiang Mai',cy:'Thailand',rg:'asia',sc:89,co:1100,in:85,se:82,he:78,vi:75,no:97,we:72,cf:false,dv:true,mand:true,expat:40000,tg:['LTR Visa 5yr','80 Mbps','Ins. Required','Community #1'],nt:'World nomad capital. LTR visa requires insurance. 40K+ expats = largest single-country market in Asia.',ins:'🎯 Highest volume Asia market: 40K expats, mandatory for LTR visa. Competitive pricing due to cost of care.'},
+  {rk:4,fl:'🇲🇽',nm:'Mexico City',cy:'Mexico',rg:'latam',sc:87,co:1600,in:80,se:65,he:80,vi:88,no:92,we:88,cf:false,dv:true,mand:false,expat:25000,tg:['Temp. Resident 4yr','80 Mbps','Voluntary','US timezone'],nt:'25K expats, insurance voluntary but widely purchased. Large US expat community with US-style coverage expectations.',ins:'📊 High volume, voluntary market. US expats expect comprehensive plans — premium products opportunity.'},
+  {rk:5,fl:'🇮🇩',nm:'Bali',cy:'Indonesia',rg:'asia',sc:86,co:1400,in:78,se:80,he:72,vi:82,no:95,we:75,cf:false,dv:true,mand:false,expat:30000,tg:['B211A / 5-Year','75 Mbps','Voluntary','Canggu Hub'],nt:'Iconic nomad hub. 30K expats. Insurance voluntary but risk of inadequate local care makes uptake high.',ins:'📊 Strong voluntary market: remote hospital access risk drives organic demand. Evacuation coverage key selling point.'},
+  {rk:6,fl:'🇷🇼',nm:'Kigali',cy:'Rwanda',rg:'africa',sc:86,co:1300,in:75,se:90,he:72,vi:85,no:68,we:78,cf:false,dv:true,mand:true,expat:2000,tg:['Class W 2yr','Starlink','Ins. Required','Africa Hub #1'],nt:'Safest capital in Africa. Class W visa requires comprehensive insurance. Growing tech hub.',ins:'📌 Niche but growing: small base (2K), mandatory insurance, high safety — good test market for Africa expansion.'},
+  {rk:7,fl:'🇰🇷',nm:'Seoul / Busan',cy:'South Korea',rg:'asia',sc:87,co:2800,in:98,se:88,he:92,vi:85,no:80,we:70,cf:false,dv:true,mand:true,expat:8000,tg:['DN Visa 2024','Ultra Mbps','Ins. Required','K-tech hub'],nt:'New DN visa 2024 requires insurance. World-class healthcare. 8K expats, high income level = premium market.',ins:'🎯 Premium market: mandatory, high healthcare quality, high-income nomads — high average premium opportunity.'},
+  {rk:8,fl:'🇩🇪',nm:'Berlin',cy:'Germany',rg:'europe',sc:85,co:2400,in:90,se:88,he:95,vi:88,no:82,we:65,cf:false,dv:true,mand:false,expat:12000,tg:['Freiberufler Visa','90 Mbps','Optional public','Startup Hub EU'],nt:'Public health option available but slow for foreigners. 12K freelance nomads prefer private coverage.',ins:'📊 Voluntary but strong demand: public system gaps for non-EU drive private insurance uptake. 12K base.'},
+  {rk:9,fl:'🇦🇪',nm:'Dubai',cy:'UAE',rg:'me',sc:76,co:3500,in:95,se:88,he:95,vi:88,no:80,we:60,cf:true,dv:true,mand:true,expat:20000,tg:['⚠️ Regional Risk','Virtual Work 1yr','Ins. MANDATORY','0% tax'],nt:'🚨 Score adjusted -7 regional ME risk 2026. Internally safe. Insurance mandatory by law. Consider war clauses.',ins:'⚠️ High revenue potential (mandatory, 20K, premium market) but require war/conflict riders. Regional risk premium advised.'},
+  {rk:10,fl:'🇯🇵',nm:'Tokyo',cy:'Japan',rg:'asia',sc:82,co:2800,in:98,se:97,he:95,vi:60,no:75,we:75,cf:false,dv:false,mand:false,expat:10000,tg:['Startup Visa','500 Mbps','Voluntary','Security #1 GPI'],nt:'Top 3 global safety (GPI). World-class healthcare. Complex visa limits nomad inflow. 10K expats.',ins:'📊 Premium voluntary market: wealthy nomads, excellent reimbursable care network. High-end health plans well-suited.'},
+  {rk:11,fl:'🇲🇾',nm:'Kuala Lumpur',cy:'Malaysia',rg:'asia',sc:82,co:1300,in:85,se:80,he:82,vi:85,no:80,we:70,cf:false,dv:true,mand:false,expat:10000,tg:['DE Rantau 12m','80 Mbps','Voluntary','English-speaking'],nt:'DE Rantau visa 12 months. Excellent private healthcare. 10K expats. English-speaking hub SE Asia.',ins:'📊 Strong voluntary market: excellent private hospitals drive demand, affordable care = good loss ratio potential.'},
+  {rk:12,fl:'🇹🇼',nm:'Taipei',cy:'Taiwan',rg:'asia',sc:90,co:1800,in:98,se:88,he:92,vi:72,no:78,we:72,cf:false,dv:true,mand:false,expat:7000,tg:['Gold Card Visa','300 Mbps','Voluntary','Tech Hub'],nt:'Gold Card visa. Top-5 world safety. Ultrafast internet. 7K high-income tech nomads. China geopolitical risk watch.',ins:'📊 Premium voluntary segment: high-income nomads, excellent care network. Geopolitical clause recommended.'},
+  {rk:13,fl:'🇸🇬',nm:'Singapore',cy:'Singapore',rg:'asia',sc:85,co:3500,in:100,se:95,he:97,vi:78,no:72,we:72,cf:false,dv:false,mand:false,expat:8000,tg:['One Pass Visa','Ultra Mbps','Voluntary','Safety #2 World'],nt:'#2 world safety. Absolute quality. 8K high-income expats. Insurance voluntary but nearly universal uptake.',ins:'🎯 Ultra-premium market: near 100% voluntary uptake, highest avg. premium, world-class reimbursable network.'},
+  {rk:14,fl:'🇭🇷',nm:'Split / Dubrovnik',cy:'Croatia',rg:'europe',sc:81,co:1800,in:80,se:88,he:82,vi:88,no:72,we:90,cf:false,dv:true,mand:true,expat:3000,tg:['DN Visa EU','80 Mbps','Ins. Required','0% tax foreign'],nt:'DN visa requires insurance. 0% foreign income tax (non-renewable). Adriatic coast. Schengen.',ins:'📌 Mandatory + Schengen = clean regulatory environment. 3K base growing. Good test market for EU DN products.'},
+  {rk:15,fl:'🇨🇴',nm:'Medellín',cy:'Colombia',rg:'latam',sc:81,co:1200,in:75,se:68,he:75,vi:85,no:88,we:95,cf:false,dv:true,mand:false,expat:12000,tg:['Type V 2yr','70 Mbps','Voluntary','Eternal Spring'],nt:'Eternal spring climate. 12K expats. Insurance voluntary but security risks drive organic demand.',ins:'📊 Voluntary but strong take-up: security concerns + crime risk = high demand for evacuation & emergency riders.'},
+  {rk:16,fl:'🇮🇹',nm:'Rome / Milan',cy:'Italy',rg:'europe',sc:80,co:2600,in:82,se:82,he:90,vi:85,no:78,we:85,cf:false,dv:true,mand:true,expat:15000,tg:['Visto Remote 2025','80 Mbps','Ins. Required','PR 5yr'],nt:'Remote work visa 2025 requires insurance. 15K expats. Milan and Rome growing hubs.',ins:'🎯 Priority: 15K base, mandatory, excellent care network for reimbursement. Premium EU market.'},
+  {rk:17,fl:'🇷🇴',nm:'Bucharest',cy:'Romania',rg:'europe',sc:80,co:1100,in:98,se:82,he:75,vi:90,no:78,we:68,cf:false,dv:true,mand:false,expat:3500,tg:['Schengen EU','500+ Mbps','Voluntary','Internet #1 EU'],nt:'Fastest internet EU. Very low cost for Schengen. Growing nomad hub. 3.5K expats.',ins:'📌 Low-cost EU entry point. Voluntary but affordable local care means demand for evac & international coverage.'},
+  {rk:18,fl:'🇻🇳',nm:'Ho Chi Minh / Da Nang',cy:'Vietnam',rg:'asia',sc:80,co:1000,in:80,se:85,he:72,vi:78,no:83,we:70,cf:false,dv:false,mand:false,expat:15000,tg:['E-visa 90d','80 Mbps','Voluntary','Ultra low cost'],nt:'15K expats. Very low cost. Reliable internet. Hospital quality gaps vs. Asia neighbors drive insurance demand.',ins:'📊 High volume voluntary: 15K base + hospital quality risk = strong organic demand. Low premiums required.'},
+  {rk:19,fl:'🇲🇦',nm:'Marrakech / Casablanca',cy:'Morocco',rg:'africa',sc:79,co:1100,in:72,se:78,he:68,vi:85,no:76,we:85,cf:false,dv:false,mand:false,expat:4000,tg:['90d EU visa-free','50 Mbps','Voluntary','GMT+1'],nt:'GMT+1 ideal for EU clients. 4K expats. Limited local healthcare quality drives coverage need.',ins:'📌 Growing market: limited local care = high demand for international coverage. Good EU outpost.'},
+  {rk:20,fl:'🇧🇷',nm:'Florianópolis',cy:'Brazil',rg:'latam',sc:78,co:1400,in:78,se:65,he:75,vi:80,no:82,we:85,cf:false,dv:true,mand:false,expat:10000,tg:['VITEM XIV','75 Mbps','Voluntary','Silicon Beach'],nt:'"Silicon Beach" Brazil. 10K expats. DN visa available. Mixed healthcare quality by region.',ins:'📊 Solid voluntary market: 10K base, uneven public healthcare drives private demand. Crime coverage add-on potential.'},
+  {rk:21,fl:'🇬🇷',nm:'Athens / Thessaloniki',cy:'Greece',rg:'europe',sc:80,co:1500,in:82,se:85,he:82,vi:88,no:75,we:90,cf:false,dv:true,mand:true,expat:5000,tg:['DN Visa EU','80 Mbps','Ins. Required','Mediterranean'],nt:'EU DN visa requires insurance. Mediterranean climate. 5K expats. Good healthcare network.',ins:'🎯 Mandatory + EU regulatory clarity + growing base. Good market for standard EU nomad plans.'},
+  {rk:22,fl:'🇷🇸',nm:'Belgrade',cy:'Serbia',rg:'europe',sc:79,co:900,in:85,se:80,he:72,vi:88,no:76,we:70,cf:false,dv:false,mand:false,expat:2500,tg:['1yr visa-free','85 Mbps','Voluntary','Ultra low cost'],nt:'Visa-free 1yr EU/US. Lowest cost in European region. 2.5K expats. Growing cultural scene.',ins:'📌 Emerging market: low-cost entry Europe. Hospital quality gaps create organic demand. Budget product opportunity.'},
+  {rk:23,fl:'🇦🇺',nm:'Melbourne / Sydney',cy:'Australia',rg:'pacific',sc:82,co:2800,in:85,se:85,he:95,vi:75,no:75,we:82,cf:false,dv:false,mand:false,expat:10000,tg:['Working Holiday','85 Mbps','Voluntary','Top QoL'],nt:'Working holiday visa. Top QoL. 10K expats. Medicare not available to non-residents.',ins:'📊 Strong voluntary: Medicare exclusion for foreigners = near-universal private insurance uptake. Premium market.'},
+  {rk:24,fl:'🇳🇿',nm:'Auckland / Wellington',cy:'New Zealand',rg:'pacific',sc:83,co:2500,in:88,se:90,he:92,vi:75,no:70,we:78,cf:false,dv:true,mand:false,expat:5000,tg:['DN Visa','88 Mbps','Voluntary','Safety top'],nt:'DN visa available. High safety. 5K expats. Geographic isolation creates evacuation coverage need.',ins:'📊 Premium voluntary: high income, geographic isolation = evac & international coverage strong selling point.'},
+  {rk:25,fl:'🇲🇹',nm:'Valletta',cy:'Malta',rg:'europe',sc:78,co:3000,in:85,se:88,he:88,vi:88,no:72,we:88,cf:false,dv:true,mand:true,expat:5000,tg:['Nomad Permit','85 Mbps','Ins. Required','0% tax foreign'],nt:'Nomad permit requires insurance. 0% foreign income tax. English-speaking EU island. 5K expats.',ins:'🎯 Mandatory + English-speaking EU + 0% tax = strong DN visa uptake. Clean regulatory environment.'},
+  {rk:26,fl:'🇭🇺',nm:'Budapest',cy:'Hungary',rg:'europe',sc:77,co:1800,in:88,se:80,he:78,vi:85,no:75,we:68,cf:false,dv:true,mand:true,expat:3000,tg:['White Card','88 Mbps','Ins. Required','15% flat tax'],nt:'White Card visa requires insurance. 15% flat tax. Budapest 50-60% cheaper than Western EU. 3K expats.',ins:'📌 Mandatory + affordable EU hub. Good mid-market product fit. Growing base.'},
+  {rk:27,fl:'🇦🇱',nm:'Tirana',cy:'Albania',rg:'europe',sc:78,co:1000,in:75,se:82,he:65,vi:85,no:70,we:80,cf:false,dv:true,mand:false,expat:4000,tg:['Remote Permit','48 Mbps','Voluntary','300d sunshine'],nt:'Remote Permit. Very safe. 300+ sunny days. Low healthcare quality = high coverage demand. 4K expats.',ins:'📌 Voluntary but high demand: limited local healthcare quality creates strong organic need for international plans.'},
+  {rk:28,fl:'🇵🇾',nm:'Asunción',cy:'Paraguay',rg:'latam',sc:76,co:1400,in:70,se:80,he:65,vi:85,no:62,we:72,cf:false,dv:false,mand:false,expat:4000,tg:['Territorial tax','70 Mbps','Voluntary','0% foreign tax'],nt:'0% foreign income tax. Calm atmosphere. 4K expats. Limited healthcare infrastructure.',ins:'📌 Small but growing fiscal haven. Healthcare gaps = demand for premium international coverage.'},
+  {rk:29,fl:'🇲🇺',nm:'Mauritius',cy:'Mauritius',rg:'africa',sc:78,co:2200,in:65,se:88,he:78,vi:85,no:68,we:85,cf:false,dv:true,mand:false,expat:2500,tg:['Premium Visa 1yr','65 Mbps','Voluntary','FR + EN'],nt:'Premium Visa renewable. French + English. High safety. 2.5K expats. Healthcare improving.',ins:'📌 Niche premium island market. French-speaking opportunity for EU insurers. Upscale DN demographic.'},
+  {rk:30,fl:'🇰🇪',nm:'Nairobi / Diani',cy:'Kenya',rg:'africa',sc:74,co:1400,in:72,se:62,he:68,vi:78,no:72,we:78,cf:false,dv:true,mand:false,expat:4000,tg:['Class N Permit','Starlink','Voluntary','Silicon Savannah'],nt:'Silicon Savannah. 4K expats. Class N permit. High income req ($4,583/m). Security risk in Nairobi outskirts.',ins:'📊 Voluntary + security risk = strong evacuation & emergency coverage demand. Africa tech hub expansion.'},
+  {rk:31,fl:'🇱🇻',nm:'Riga',cy:'Latvia',rg:'europe',sc:79,co:1400,in:95,se:82,he:78,vi:88,no:72,we:60,cf:false,dv:true,mand:false,expat:2000,tg:['EU Digital','95 Mbps','Voluntary','Baltic hub'],nt:'Very fast internet. Schengen. Baltic low-cost EU. 2K expats. Growing tech community.',ins:'📌 Emerging EU market. Voluntary but EU regulatory clarity aids distribution.'},
+  {rk:32,fl:'🇱🇹',nm:'Vilnius',cy:'Lithuania',rg:'europe',sc:78,co:1300,in:98,se:82,he:78,vi:88,no:70,we:60,cf:false,dv:true,mand:false,expat:2500,tg:['Tech Hub EU','World-class','Voluntary','Schengen'],nt:'World-class internet. EU tech hub. 2.5K expats. Schengen. Charming old city.',ins:'📌 Emerging EU market with growing startup ecosystem. Standard EU DN product fit.'},
+  {rk:33,fl:'🇵🇱',nm:'Warsaw / Kraków',cy:'Poland',rg:'europe',sc:77,co:1000,in:88,se:80,he:80,vi:88,no:72,we:62,cf:false,dv:false,mand:false,expat:6000,tg:['Schengen EU','88 Mbps','Voluntary','Low cost EU'],nt:'Low cost Schengen. 6K expats. Kraków emerging DN hub. Growing tech scene.',ins:'📊 Solid voluntary market: 6K expats, EU safety net gaps for non-residents drive demand.'},
+  {rk:34,fl:'🇨🇿',nm:'Prague',cy:'Czech Republic',rg:'europe',sc:76,co:1200,in:85,se:85,he:82,vi:88,no:74,we:65,cf:false,dv:false,mand:false,expat:3000,tg:['Schengen','85 Mbps','Voluntary','Architecture ++'],nt:'High safety. Splendid architecture. Low cost Schengen. 3K expats.',ins:'📌 Voluntary EU market. Standard EU products apply. Good healthcare infrastructure for reimbursement.'},
+  {rk:35,fl:'🇸🇰',nm:'Bratislava',cy:'Slovakia',rg:'europe',sc:75,co:1100,in:82,se:84,he:78,vi:88,no:65,we:65,cf:false,dv:false,mand:false,expat:1500,tg:['Schengen EU','82 Mbps','Voluntary','Near Vienna 1hr'],nt:'Very low cost. Near Vienna (1hr). Discreet hub. 1.5K expats.',ins:'📌 Small niche EU market. Standard Schengen product fit.'},
+  {rk:36,fl:'🇫🇮',nm:'Helsinki',cy:'Finland',rg:'europe',sc:80,co:2200,in:95,se:90,he:92,vi:88,no:68,we:50,cf:false,dv:false,mand:false,expat:2000,tg:['EU Schengen','95 Mbps','Voluntary','Top safety EU'],nt:'Top EU safety. High QoL. Fast internet. 2K expats. Long cold winter.',ins:'📌 Small voluntary market. Premium products for high-income nomads. Excellent reimbursable network.'},
+  {rk:37,fl:'🇳🇴',nm:'Oslo / Bergen',cy:'Norway',rg:'europe',sc:79,co:3000,in:95,se:90,he:95,vi:85,no:65,we:48,cf:false,dv:false,mand:false,expat:2500,tg:['Schengen','95 Mbps','Voluntary','QoL #1 World'],nt:'QoL #1 worldwide. Very high safety. 2.5K expats. Very high cost of living.',ins:'📌 Small premium voluntary market. Ultra-high-income nomads. High potential avg. premium.'},
+  {rk:38,fl:'🇸🇪',nm:'Stockholm',cy:'Sweden',rg:'europe',sc:78,co:2500,in:95,se:82,he:92,vi:85,no:68,we:55,cf:false,dv:false,mand:false,expat:3000,tg:['Schengen','95 Mbps','Voluntary','Innovation hub'],nt:'Innovation hub EU. Very high QoL. 3K expats. Long dark winter.',ins:'📌 Premium voluntary EU market. Strong reimbursable healthcare network.'},
+  {rk:39,fl:'🇮🇸',nm:'Reykjavik',cy:'Iceland',rg:'europe',sc:76,co:2800,in:90,se:95,he:90,vi:82,no:62,we:50,cf:false,dv:true,mand:false,expat:1000,tg:['Remote Work Visa','90 Mbps','Voluntary','#1 GPI World'],nt:'#1 GPI 2025. Remote Work Visa. 1K expats. Very expensive. Limited sunshine.',ins:'📌 Ultra-niche. #1 world safety = minimal risk, but tiny market. High-end adventure coverage niche.'},
+  {rk:40,fl:'🇮🇪',nm:'Dublin',cy:'Ireland',rg:'europe',sc:76,co:2600,in:88,se:80,he:88,vi:88,no:68,we:55,cf:false,dv:false,mand:false,expat:4000,tg:['EU Tech hub','88 Mbps','Voluntary','GAFA EU seats'],nt:'EU tech hub (Google, Meta, Apple). 4K expats. English-speaking. High cost of living.',ins:'📊 English-speaking EU tech hub. High-income nomads. Good voluntary demand.'},
+  {rk:41,fl:'🇳🇱',nm:'Amsterdam',cy:'Netherlands',rg:'europe',sc:75,co:2400,in:95,se:80,he:90,vi:85,no:70,we:60,cf:false,dv:false,mand:false,expat:5000,tg:['Schengen','95 Mbps','Voluntary','EU hub'],nt:'EU hub. Very English-speaking. 5K expats. High cost (housing crisis). Excellent infrastructure.',ins:'📊 Solid EU market. 5K base. Good reimbursable network. Voluntary but near-universal uptake.'},
+  {rk:42,fl:'🇦🇹',nm:'Vienna',cy:'Austria',rg:'europe',sc:74,co:2300,in:90,se:84,he:90,vi:85,no:65,we:65,cf:false,dv:false,mand:false,expat:2500,tg:['Schengen','90 Mbps','Voluntary','Top 10 QoL'],nt:'Top 10 QoL worldwide. High safety. 2.5K expats. Less nomad-saturated = quieter market.',ins:'📌 Premium voluntary EU. Excellent care for reimbursement. Lower volume but quality market.'},
+  {rk:43,fl:'🇨🇭',nm:'Zurich / Geneva',cy:'Switzerland',rg:'europe',sc:73,co:3500,in:98,se:88,he:97,vi:65,no:62,we:65,cf:false,dv:false,mand:false,expat:3000,tg:['Non-Schengen','98 Mbps','Voluntary','Top 3 QoL'],nt:'Top 3 QoL. Absolute quality. 3K expats. Very expensive. Complex non-EU visa.',ins:'📌 Ultra-premium voluntary: highest avg. care cost = highest potential premium. Excellent loss ratio if priced right.'},
+  {rk:44,fl:'🇪🇪',nm:'Tallinn',cy:'Estonia',rg:'europe',sc:74,co:1900,in:92,se:86,he:82,vi:95,no:70,we:52,cf:false,dv:true,mand:true,expat:5000,tg:['e-Residency EU','92 Mbps','Ins. Required €4.5K','e-Gov #1'],nt:'e-Residency pioneer. DN visa requires private ins. (€4,500/m income). 5K expats. Cold winters.',ins:'🎯 Mandatory + EU + e-Gov pioneer = well-documented nomad flow. Clean risk profile.'},
+  {rk:45,fl:'🇧🇬',nm:'Sofia / Plovdiv',cy:'Bulgaria',rg:'europe',sc:72,co:900,in:80,se:75,he:70,vi:88,no:68,we:70,cf:false,dv:false,mand:false,expat:2000,tg:['Schengen 2024','80 Mbps','Voluntary','Cheapest EU'],nt:'Cheapest EU Schengen since 2024. 2K expats. Sofia developing as nomad hub.',ins:'📌 Low-cost EU entry. Budget product opportunity. Healthcare gaps drive voluntary demand.'},
+  {rk:46,fl:'🇸🇮',nm:'Ljubljana',cy:'Slovenia',rg:'europe',sc:71,co:1400,in:85,se:86,he:82,vi:88,no:60,we:68,cf:false,dv:false,mand:false,expat:1500,tg:['Schengen','85 Mbps','Voluntary','Nature +++'],nt:'Very safe. Stunning nature (Bled). Small nomad community. 1.5K expats.',ins:'📌 Small niche EU market. Standard Schengen products.'},
+  {rk:47,fl:'🇲🇪',nm:'Budva / Kotor',cy:'Montenegro',rg:'europe',sc:70,co:1000,in:65,se:78,he:65,vi:85,no:62,we:82,cf:false,dv:false,mand:true,expat:2000,tg:['DN Permit','65 Mbps','Ins. Required','Adriatic coast'],nt:'DN permit requires insurance. Adriatic coast. 2K expats. Emerging fast.',ins:'📌 Mandatory + growing = good test market. Low healthcare quality drives demand for international plans.'},
+  {rk:48,fl:'🇵🇭',nm:'Cebu / Bohol',cy:'Philippines',rg:'asia',sc:75,co:1200,in:65,se:70,he:68,vi:80,no:78,we:75,cf:false,dv:false,mand:false,expat:12000,tg:['Tourist 30d','60 Mbps','Voluntary','English-speaking'],nt:'English-speaking. 12K expats. Low cost. Hospital quality gaps outside Manila. Typhoon season.',ins:'📊 Good voluntary volume: 12K English-speaking nomads + healthcare gaps + typhoon risk = multi-risk products.'},
+  {rk:49,fl:'🇿🇦',nm:'Cape Town',cy:'South Africa',rg:'africa',sc:74,co:1700,in:70,se:55,he:78,vi:82,no:80,we:90,cf:false,dv:true,mand:true,expat:8000,tg:['Remote Work Visa','60 Mbps','Ins. Required','Lifestyle +++'],nt:'Remote Work Visa requires insurance. 8K expats. High crime in some areas = security riders needed.',ins:'🎯 Mandatory + 8K expats + crime risk = strong market. Crime/assault add-ons valuable. Private hospital network solid.'},
+  {rk:50,fl:'🇨🇷',nm:'San José / Guanacaste',cy:'Costa Rica',rg:'latam',sc:68,co:1500,in:72,se:68,he:72,vi:75,no:75,we:78,cf:false,dv:true,mand:true,expat:6000,tg:['Rentista Visa','70 Mbps','Ins. Required','Pura Vida'],nt:'Rentista Visa requires Caja or private insurance. 6K expats. Strong eco-nomad community.',ins:'🎯 Mandatory insurance (CAJA opt or private). 6K expats. Good market for affordable Latam plans.'},
+  {rk:51,fl:'🇵🇦',nm:'Panama City',cy:'Panama',rg:'latam',sc:67,co:1400,in:72,se:65,he:72,vi:78,no:68,we:75,cf:false,dv:true,mand:true,expat:4000,tg:['Friendly Nations Visa','70 Mbps','Ins. Required','USD economy'],nt:'Friendly Nations Visa requires insurance. USD-dollarized. 4K expats. Americas hub.',ins:'🎯 Mandatory + USD economy + Americas hub = solid market. US-style expectations support premium products.'},
+  {rk:52,fl:'🇺🇾',nm:'Montevideo',cy:'Uruguay',rg:'latam',sc:67,co:1500,in:72,se:78,he:72,vi:75,no:65,we:68,cf:false,dv:false,mand:false,expat:3000,tg:['90d visa-free','70 Mbps','Voluntary','Safest S.America'],nt:'Safest country South America. 3K expats. Good QoL. Small but stable market.',ins:'📌 Voluntary but stable. Safety = low claims profile. Ideal for testing LatAm products.'},
+  {rk:53,fl:'🇨🇱',nm:'Santiago / Valparaíso',cy:'Chile',rg:'latam',sc:66,co:1200,in:75,se:68,he:75,vi:72,no:65,we:72,cf:false,dv:false,mand:false,expat:3000,tg:['90d visa-free','75 Mbps','Voluntary','Stable Andes'],nt:'Most developed Latin America. 3K expats. Stable. Santiago tech hub growing.',ins:'📌 Voluntary stable market. Good private hospital network. Mid-tier LatAm product fit.'},
+  {rk:54,fl:'🇳🇦',nm:'Windhoek / Swakopmund',cy:'Namibia',rg:'africa',sc:73,co:2000,in:50,se:82,he:65,vi:78,no:55,we:80,cf:false,dv:true,mand:false,expat:1500,tg:['DNV 6-month','Starlink','Voluntary','High safety'],nt:'DN visa 6 months. High safety. 1.5K expats. Limited healthcare = strong evac need.',ins:'📌 Niche pioneer market. Limited local care = evacuation coverage essential selling point.'},
+  {rk:55,fl:'🇧🇧',nm:'Bridgetown',cy:'Barbados',rg:'carib',sc:66,co:2500,in:72,se:78,he:75,vi:85,no:65,we:90,cf:false,dv:true,mand:true,expat:1000,tg:['Welcome Stamp 1yr','70 Mbps','Ins. Required','Caribbean +++'],nt:'Welcome Stamp visa requires insurance. 1K expats. English-speaking. Caribbean paradise.',ins:'📌 Mandatory small Caribbean market. English-speaking = easy distribution. Premium lifestyle product.'},
+  {rk:56,fl:'🇦🇬',nm:'St. John\'s',cy:'Antigua & Barbuda',rg:'carib',sc:65,co:2000,in:68,se:78,he:70,vi:82,no:60,we:88,cf:false,dv:true,mand:true,expat:800,tg:['Nomad Visa','65 Mbps','Ins. Required','0% tax'],nt:'0% income tax. DN visa requires insurance. 800 expats. Authentic Caribbean.',ins:'📌 Mandatory micro-market. Zero-tax attraction grows slowly. Limited but insurable base.'},
+  {rk:57,fl:'🇩🇲',nm:'Roseau',cy:'Dominica',rg:'carib',sc:58,co:1500,in:62,se:78,he:62,vi:78,no:52,we:85,cf:false,dv:true,mand:true,expat:400,tg:['Remote Work Visa','60 Mbps','Ins. Required','Nature island'],nt:'Remote Work Visa requires insurance. Nature island. 400 expats. CBI option.',ins:'📌 Mandatory but very small. CBI draw could grow base. Bundle with evac for island isolation risk.'},
+  {rk:58,fl:'🇬🇩',nm:'St. George\'s',cy:'Grenada',rg:'carib',sc:57,co:1400,in:60,se:78,he:62,vi:75,no:52,we:88,cf:false,dv:true,mand:true,expat:500,tg:['Spice Island','60 Mbps','Ins. Required','CBI option'],nt:'DN visa requires insurance. Authentic Caribbean. 500 expats. CBI option.',ins:'📌 Mandatory micro-market. Island evac coverage key. Bundle with hurricane/disaster rider.'},
+  {rk:59,fl:'🇰🇳',nm:'Basseterre',cy:'St. Kitts & Nevis',rg:'carib',sc:52,co:2200,in:60,se:72,he:65,vi:70,no:45,we:88,cf:false,dv:false,mand:true,expat:600,tg:['CBI option','60 Mbps','Ins. Required','Caribbean'],nt:'CBI option. Insurance required. 600 expats. Caribbean preserved.',ins:'📌 Mandatory micro-market. CBI-driven upscale demographic. Premium product fit.'},
+  {rk:60,fl:'🇨🇻',nm:'Mindelo / Praia',cy:'Cape Verde',rg:'africa',sc:60,co:1200,in:55,se:78,he:58,vi:72,no:58,we:85,cf:false,dv:true,mand:false,expat:500,tg:['DN Visa','55 Mbps','Voluntary','Atlantic islands'],nt:'Safe Atlantic archipelago. DN visa available. 500 expats. Internet improving.',ins:'📌 Small niche. Limited local care = evac coverage opportunity. Portuguese-speaking EU gateway.'},
+  {rk:61,fl:'🇦🇷',nm:'Buenos Aires',cy:'Argentina',rg:'latam',sc:66,co:1000,in:70,se:62,he:75,vi:82,no:80,we:80,cf:false,dv:false,mand:false,expat:5000,tg:['90d visa-free','70 Mbps','Voluntary','Paris of Americas'],nt:'European culture. 5K expats. Very low cost (crypto dollarization). Structural inflation to monitor.',ins:'📊 Good voluntary volume: 5K base + public healthcare unreliability = demand for international plans. Currency risk.'},
+  {rk:62,fl:'🇵🇪',nm:'Lima / Cusco',cy:'Peru',rg:'latam',sc:63,co:800,in:65,se:58,he:62,vi:72,no:65,we:70,cf:false,dv:false,mand:false,expat:2000,tg:['90d visa-free','60 Mbps','Voluntary','Gastronomy #1'],nt:'Lima world gastronomy hub. Very low cost. 2K expats. Uneven security.',ins:'📌 Voluntary market. Low cost of care but coverage gaps. Budget international plan fit.'},
+  {rk:63,fl:'🇪🇨',nm:'Quito / Cuenca',cy:'Ecuador',rg:'latam',sc:63,co:1000,in:65,se:60,he:65,vi:72,no:62,we:75,cf:false,dv:false,mand:false,expat:2000,tg:['Retiree Visa','65 Mbps','Voluntary','USD economy'],nt:'USD dollarized. 2K expats. Cuenca popular with expats. Security declining 2025.',ins:'📌 USD economy simplifies pricing. Small but stable voluntary market.'},
+  {rk:64,fl:'🇸🇻',nm:'El Salvador',cy:'El Salvador',rg:'latam',sc:62,co:900,in:65,se:65,he:60,vi:72,no:60,we:78,cf:false,dv:false,mand:false,expat:1500,tg:['Bitcoin legal','65 Mbps','Voluntary','Crypto hub'],nt:'Bitcoin legal tender. Improved safety under Bukele. 1.5K expats. Crypto-nomad hub.',ins:'📌 Emerging crypto-nomad niche. Crypto payment integration opportunity. Small but growing.'},
+  {rk:65,fl:'🇬🇭',nm:'Accra',cy:'Ghana',rg:'africa',sc:61,co:900,in:60,se:72,he:60,vi:72,no:62,we:75,cf:false,dv:false,mand:false,expat:1200,tg:['Year of Return','60 Mbps','Voluntary','West Africa hub'],nt:'West Africa English-speaking tech hub. 1.2K expats. "Silicon Accra" growing.',ins:'📌 Emerging Africa market. Healthcare gaps = strong demand for international plans.'},
+  {rk:66,fl:'🇹🇿',nm:'Zanzibar / Dar es Salaam',cy:'Tanzania',rg:'africa',sc:60,co:900,in:55,se:70,he:58,vi:70,no:60,we:80,cf:false,dv:false,mand:false,expat:1000,tg:['Visa on arrival','Starlink','Voluntary','Beach hub'],nt:'Zanzibar nomad hub rising. 1K expats. Starlink available. Malaria risk.',ins:'📌 Limited local care + malaria risk = demand for comprehensive + tropical disease coverage.'},
+  {rk:67,fl:'🇱🇰',nm:'Colombo / Galle',cy:'Sri Lanka',rg:'asia',sc:60,co:800,in:62,se:70,he:62,vi:72,no:65,we:75,cf:false,dv:false,mand:false,expat:2000,tg:['ETA 30d','60 Mbps','Voluntary','Post-crisis'],nt:'Post-economic crisis 2022. Very low cost. 2K expats. Colombo hub rebuilding.',ins:'📌 Voluntary market recovering. Low care cost = affordable product. Good entry Asia market.'},
+  {rk:68,fl:'🇰🇭',nm:'Phnom Penh / Siem Reap',cy:'Cambodia',rg:'asia',sc:60,co:700,in:55,se:68,he:55,vi:78,no:65,we:70,cf:false,dv:false,mand:false,expat:3000,tg:['e-Visa easy','55 Mbps','Voluntary','Ultra low cost'],nt:'Ultra low cost Asia. Easy e-visa. 3K expats. Phnom Penh DN hub growing.',ins:'📌 Budget market. Very low care cost = very affordable product. High hospital quality risk = evac value.'},
+  {rk:69,fl:'🇲🇻',nm:'Malé / Maafushi',cy:'Maldives',rg:'asia',sc:70,co:2200,in:68,se:85,he:65,vi:72,no:58,we:90,cf:false,dv:false,mand:false,expat:800,tg:['Tourist 90d','65 Mbps','Voluntary','Paradise'],nt:'Tropical paradise. High safety. 800 expats. High cost. Island isolation = evac risk.',ins:'📌 Niche luxury market. Island isolation = evacuation coverage essential. Premium product positioning.'},
+  {rk:70,fl:'🇺🇬',nm:'Kampala',cy:'Uganda',rg:'africa',sc:58,co:800,in:55,se:65,he:55,vi:65,no:52,we:75,cf:false,dv:false,mand:false,expat:800,tg:['e-Visa','Starlink','Voluntary','East Africa hub'],nt:'Starlink available. East Africa growing hub. 800 expats. Infrastructure developing.',ins:'📌 Emerging frontier market. Very limited local care = strong evac/international demand.'},
+  {rk:71,fl:'🇧🇿',nm:'Belize City / San Ignacio',cy:'Belize',rg:'latam',sc:55,co:1200,in:50,se:58,he:58,vi:68,no:55,we:78,cf:false,dv:false,mand:false,expat:1200,tg:['English-speaking','50 Mbps','Voluntary','Reef UNESCO'],nt:'Only English-speaking Central America. 1.2K expats. UNESCO reef. Limited internet outside cities.',ins:'📌 English-speaking niche. Voluntary. Limited local care + marine activities = accident coverage add-on.'},
+  {rk:72,fl:'🇬🇹',nm:'Antigua Guatemala',cy:'Guatemala',rg:'latam',sc:53,co:800,in:45,se:52,he:55,vi:65,no:55,we:72,cf:false,dv:false,mand:false,expat:1000,tg:['90d visa-free','45 Mbps','Voluntary','Colonial city'],nt:'Splendid colonial city. 1K expats. High crime outside tourist zones.',ins:'📌 Voluntary small market. Crime risk drives demand. Security/assault riders important.'},
+  {rk:73,fl:'🇦🇩',nm:'Andorra la Vella',cy:'Andorra',rg:'europe',sc:65,co:2000,in:88,se:92,he:82,vi:65,no:55,we:65,cf:false,dv:false,mand:false,expat:500,tg:['0% income tax','88 Mbps','Voluntary','Fiscal complex'],nt:'0% income tax but very complex fiscal status for nomads. Very safe. 500 expats.',ins:'📌 Tiny EU-adjacent market. Complex fiscal = low nomad influx. Niche ski + adventure coverage.'},
+  {rk:74,fl:'🇯🇴',nm:'Amman',cy:'Jordan',rg:'me',sc:55,co:1000,in:55,se:58,he:68,vi:68,no:52,we:75,cf:true,dv:false,mand:false,expat:1200,tg:['⚠️ Regional risk','55 Mbps','Voluntary','Refugee influx'],nt:'🚨 Score reduced: proximity to Gaza/Syria conflict. Amman internally stable but high regional risk 2026.',ins:'⚠️ High-risk zone: mandatory war/conflict exclusions. If underwriting, require conflict clause + premium loading +40%.'},
+  {rk:75,fl:'🇴🇲',nm:'Muscat',cy:'Oman',rg:'me',sc:58,co:1200,in:68,se:70,he:72,vi:68,no:50,we:55,cf:true,dv:false,mand:true,expat:2000,tg:['⚠️ ME region risk','65 Mbps','Ins. Required (Gulf)','Extreme heat'],nt:'🚨 Score adjusted -15 regional ME risk. Internal security OK. Insurance required. 2K expats.',ins:'⚠️ Mandatory but regional risk. If underwriting: war exclusion + evacuation rider + +30% regional loading.'},
+  {rk:76,fl:'🇶🇦',nm:'Doha',cy:'Qatar',rg:'me',sc:55,co:2500,in:95,se:78,he:88,vi:65,no:50,we:48,cf:true,dv:false,mand:true,expat:4000,tg:['⚠️ Regional risk','Ultra Mbps','Ins. MANDATORY','Social restrictions'],nt:'🚨 Score adjusted regional ME risk 2026. Internal safety high. Mandatory insurance. 4K expats.',ins:'⚠️ Mandatory + 4K expats = revenue opportunity but require war clause + +25% regional loading. Social restrictions limit claims types.'},
+  {rk:77,fl:'🇧🇭',nm:'Manama',cy:'Bahrain',rg:'me',sc:50,co:2000,in:85,se:65,he:80,vi:65,no:48,we:50,cf:true,dv:false,mand:true,expat:1500,tg:['⚠️ Gulf risk','85 Mbps','Ins. Required','Internal tensions'],nt:'🚨 Score reduced: internal instability + regional risk. Insurance mandatory. 1.5K expats.',ins:'⚠️ Mandatory + regional risk. War clause essential. +35% loading recommended. Monitor Yemen/Iran proximity.'},
+  {rk:78,fl:'🇰🇼',nm:'Kuwait City',cy:'Kuwait',rg:'me',sc:47,co:2200,in:82,se:60,he:78,vi:55,no:42,we:45,cf:true,dv:false,mand:true,expat:1000,tg:['⚠️ Sensitive zone','80 Mbps','Ins. Required','Very restrictive visa'],nt:'🚨 Regional risk zone. Insurance mandatory. Very restrictive visa for freelancers. 1K expats.',ins:'⚠️ Mandatory but very restrictive market. War clause + +40% loading required. Low priority vs. risk.'},
+  {rk:79,fl:'🇱🇦',nm:'Luang Prabang',cy:'Laos',rg:'asia',sc:55,co:600,in:40,se:72,he:45,vi:72,no:50,we:70,cf:false,dv:false,mand:false,expat:1000,tg:['e-Visa 30d','40 Mbps','Voluntary','Ultra low cost'],nt:'Ultra low cost. Unique atmosphere. Very limited internet. Basic healthcare. Adventurers only.',ins:'📌 Budget niche. Limited local care = strong evac demand. Adventure + evacuation bundle.'},
+  {rk:80,fl:'🇦🇲',nm:'Yerevan',cy:'Armenia',rg:'asia',sc:55,co:800,in:72,se:62,he:58,vi:72,no:55,we:65,cf:false,dv:false,mand:false,expat:1500,tg:['1yr visa-free','70 Mbps','Voluntary','Tech diaspora'],nt:'1yr visa-free EU/US. Tech diaspora active. Post-Karabakh 2023. Geopolitics to monitor.',ins:'📌 Emerging voluntary market. Geopolitical watch needed. Small but tech-savvy nomad base.'},
+  {rk:81,fl:'🇰🇿',nm:'Almaty',cy:'Kazakhstan',rg:'asia',sc:52,co:700,in:65,se:65,he:58,vi:65,no:48,we:55,cf:false,dv:false,mand:false,expat:1000,tg:['30d visa-free','65 Mbps','Voluntary','Central Asia hub'],nt:'Central Asia hub developing. 1K expats. Political environment to monitor.',ins:'📌 Frontier market. Limited local care = international plan value. Small base.'},
+  {rk:82,fl:'🇿🇲',nm:'Lusaka',cy:'Zambia',rg:'africa',sc:57,co:700,in:42,se:78,he:55,vi:68,no:42,we:78,cf:false,dv:false,mand:false,expat:500,tg:['e-Visa','42 Mbps','Voluntary','Stable Africa'],nt:'Very stable Africa. 500 expats. Safari accessible. Infrastructure developing.',ins:'📌 Pioneer market. Very limited local care = evac essential. Tiny base but safe profile.'},
+  {rk:83,fl:'🇲🇳',nm:'Ulaanbaatar',cy:'Mongolia',rg:'asia',sc:50,co:800,in:55,se:68,he:52,vi:70,no:42,we:35,cf:false,dv:false,mand:false,expat:300,tg:['30d visa-free','55 Mbps','Voluntary','Extreme winter -40°C'],nt:'Unique steppes landscapes. Extreme winter (-40°C). 300 expats. Niche absolute.',ins:'📌 Micro-niche. Extreme climate = unique product (hypothermia, evacuation from remote). Tiny base.'},
+  {rk:84,fl:'🇧🇼',nm:'Gaborone',cy:'Botswana',rg:'africa',sc:65,co:1200,in:60,se:82,he:68,vi:72,no:45,we:78,cf:false,dv:false,mand:false,expat:600,tg:['Visa-free AU','60 Mbps','Voluntary','Very stable Africa'],nt:'One of Africa\'s most stable. 600 expats. Safaris. Infrastructure developing.',ins:'📌 Safe Africa pioneer. Small but low-risk profile. Good loss ratio potential.'},
+  {rk:85,fl:'🇸🇨',nm:'Victoria',cy:'Seychelles',rg:'africa',sc:62,co:2500,in:65,se:85,he:68,vi:72,no:50,we:88,cf:false,dv:false,mand:false,expat:800,tg:['Visa on arrival','65 Mbps','Voluntary','Paradise ++'],nt:'Tropical paradise. High safety. 800 expats. Island isolation = evac risk.',ins:'📌 Luxury niche. Evacuation coverage essential (island isolation). Premium product positioning.'},
+  {rk:86,fl:'🇳🇬',nm:'Lagos / Abuja',cy:'Nigeria',rg:'africa',sc:38,co:1000,in:50,se:35,he:45,vi:52,no:48,we:72,cf:false,dv:false,mand:false,expat:2500,tg:['🚨 Security risk','50 Mbps','Voluntary','Africa tech hub'],nt:'🚨 Africa tech hub (Paystack, Flutterwave) but high crime and kidnapping. Experienced nomads only.',ins:'⚠️ High risk: kidnapping/ransom coverage + medical evac essential. Very high premium loading required if underwriting.'},
+  {rk:87,fl:'🇦🇿',nm:'Baku',cy:'Azerbaijan',rg:'asia',sc:35,co:900,in:65,se:55,he:58,vi:55,no:40,we:65,cf:true,dv:false,mand:false,expat:800,tg:['⚠️ Post-Karabakh','65 Mbps','Voluntary','Surveillance state'],nt:'⚠️ Post-conflict Karabakh 2023. Government surveillance. Civil liberties limited.',ins:'⚠️ Geopolitical risk. Low priority. If underwriting: political risk exclusions + +30% loading.'},
+  {rk:88,fl:'🇲🇲',nm:'Yangon',cy:'Myanmar / Burma',rg:'asia',sc:20,co:500,in:30,se:15,he:30,vi:25,no:20,we:65,cf:true,dv:false,mand:false,expat:500,tg:['🚨 DO NOT GO','30 Mbps','Military junta','Red zone'],nt:'🚨 RED ZONE — Military junta, active civil war, internet cut off. Evacuation impossible. DO NOT TRAVEL.',ins:'🚫 UNINSURABLE — Active war zone. Exclude from all products. Force majeure clause required.'},
+  {rk:89,fl:'🇳🇮',nm:'Managua',cy:'Nicaragua',rg:'latam',sc:28,co:700,in:35,se:32,he:40,vi:42,no:30,we:72,cf:false,dv:false,mand:false,expat:800,tg:['⚠️ Authoritarian','35 Mbps','Internet monitored','Ortega regime'],nt:'⚠️ Authoritarian Ortega regime. Internet monitored. NGOs and journalists threatened.',ins:'⚠️ Political risk. If underwriting: political detention exclusion + +30% loading. Low priority.'},
+  {rk:90,fl:'🇭🇳',nm:'Roatán / Tegucigalpa',cy:'Honduras',rg:'latam',sc:30,co:800,in:40,se:30,he:42,vi:48,no:35,we:75,cf:false,dv:false,mand:false,expat:700,tg:['⚠️ High crime','40 Mbps','Voluntary','Roatán safer'],nt:'⚠️ High homicide rate Latin America. Roatán island relatively safer. Experienced nomads only.',ins:'⚠️ Very high crime risk. If underwriting: kidnap/ransom + crime rider mandatory. High premium loading.'},
+  {rk:91,fl:'🇪🇬',nm:'Cairo',cy:'Egypt',rg:'me',sc:35,co:700,in:55,se:40,he:55,vi:58,no:45,we:72,cf:true,dv:false,mand:false,expat:1500,tg:['🚨 Geo risk','55 Mbps','Sinai AVOID ABSOL.','Regional conflict'],nt:'🚨 Score strongly adjusted: Gaza proximity, unstable Sinai, regional tensions 2026. Cairo only with precautions.',ins:'⚠️ Regional conflict proximity. War clause + Sinai exclusion mandatory. +40% loading. Low priority.'},
+  {rk:92,fl:'🇹🇳',nm:'Tunis / Djerba',cy:'Tunisia',rg:'africa',sc:55,co:600,in:45,se:62,he:58,vi:70,no:55,we:82,cf:false,dv:false,mand:false,expat:1000,tg:['90d EU visa-free','45 Mbps','Voluntary','Mediterranean low cost'],nt:'Mediterranean low cost. Djerba popular. Internal political instability to monitor 2026.',ins:'📌 Voluntary market. Political risk to monitor. Small base. Budget product fit.'},
+  {rk:93,fl:'🇲🇨',nm:'Monaco',cy:'Monaco',rg:'europe',sc:50,co:5000,in:98,se:95,he:97,vi:40,no:35,we:88,cf:false,dv:false,mand:false,expat:300,tg:['Impossible visa','Ultra Mbps','Voluntary','Absolute luxury'],nt:'Highest cost of living worldwide. Visa practically inaccessible for nomads. Absolute luxury.',ins:'📌 Ultra-micro market. If reached: ultra-premium product. Near-zero claims risk profile.'},
+  {rk:94,fl:'🇱🇮',nm:'Vaduz',cy:'Liechtenstein',rg:'europe',sc:48,co:3000,in:95,se:92,he:92,vi:38,no:30,we:62,cf:false,dv:false,mand:false,expat:200,tg:['Micro-state','95 Mbps','Near-impossible visa','Finance hub'],nt:'Ultra-safe micro-state. Visa practically impossible for nomads. Discreet finance hub.',ins:'📌 Functionally unserved market. Tiny base. Note: Liechtenstein residents often use Swiss coverage.'},
+  {rk:95,fl:'🇧🇦',nm:'Sarajevo / Mostar',cy:'Bosnia',rg:'europe',sc:69,co:700,in:55,se:75,he:62,vi:82,no:55,we:68,cf:false,dv:false,mand:false,expat:1000,tg:['EU visa-free','55 Mbps','Voluntary','Ultra low cost'],nt:'Cheapest Balkans. Unique architecture. 1K expats. Internet improving. Few co-working spaces.',ins:'📌 Emerging budget Europe. Limited local care = demand for international plans. Budget product fit.'},
+  {rk:96,fl:'🇲🇰',nm:'Skopje',cy:'North Macedonia',rg:'europe',sc:68,co:700,in:55,se:75,he:60,vi:80,no:50,we:70,cf:false,dv:false,mand:false,expat:800,tg:['EU visa-free','55 Mbps','Ultra low cost','Emerging'],nt:'Ultra low cost Balkans. 800 expats. Infrastructure growing. Largely unknown to nomads.',ins:'📌 Pioneer frontier EU-adjacent market. Healthcare gaps = organic demand.'},
+  {rk:97,fl:'🇬🇺',nm:'Managua',cy:'Guatemala',rg:'latam',sc:53,co:800,in:45,se:52,he:55,vi:65,no:55,we:72,cf:false,dv:false,mand:false,expat:1000,tg:['90d visa-free','45 Mbps','Voluntary','Volcanoes'],nt:'Antigua colonial city. 1K expats. Volcanoes. High crime outside tourist zones.',ins:'📌 Voluntary market. Crime + natural disaster (volcanic) risk drives multi-risk products.'},
+  {rk:98,fl:'🇱🇧',nm:'Beirut',cy:'Lebanon',rg:'me',sc:22,co:800,in:35,se:18,he:32,vi:28,no:20,we:75,cf:true,dv:false,mand:false,expat:500,tg:['🚨 POST-WAR 2024','35 Mbps','Slow reconstruction','Extreme risk'],nt:'🚨 Post-war 2024. Very slow reconstruction. Economy collapsed. Persistent instability. Formally advised against.',ins:'🚫 Avoid underwriting: collapsed economy, unstable security, no reliable hospital network. Exclusion recommended.'},
+  {rk:99,fl:'🇸🇩',nm:'Khartoum',cy:'Sudan',rg:'africa',sc:5,co:400,in:10,se:3,he:10,vi:10,no:5,we:40,cf:true,dv:false,mand:false,expat:0,tg:['🚨 RED ZONE','No internet','Civil war 2023','AVOID ABSOLUTELY'],nt:'🚨 ABSOLUTE RED ZONE — Active civil war since 2023. Extreme violence. No functioning services. AVOID.',ins:'🚫 UNINSURABLE — Active war zone. Mandatory exclusion from all products. War clause required.'},
+  {rk:100,fl:'🇾🇪',nm:'Sanaa',cy:'Yemen',rg:'me',sc:3,co:300,in:5,se:2,he:5,vi:5,no:2,we:50,cf:true,dv:false,mand:false,expat:0,tg:['🚨 ACTIVE WAR','No internet','Houthis / Coalition','ABSOLUTELY AVOID'],nt:'🚨 ABSOLUTE WAR ZONE — Houthi conflict active. Total humanitarian crisis. No nomad can travel here.',ins:'🚫 UNINSURABLE — Active war. Mandatory exclusion + explicit war clause in all ME policies.'},
+];
+
+// ── Compute Opportunity Score ──
+function oppScore(d){
+  if(d.cf && d.sc < 30) return Math.round(d.sc * 0.2);
+  let s = 0;
+  // Expat pop (max 35 pts)
+  const ep = d.expat;
+  if(ep >= 30000) s += 35;
+  else if(ep >= 15000) s += 28;
+  else if(ep >= 8000)  s += 22;
+  else if(ep >= 4000)  s += 15;
+  else if(ep >= 1000)  s += 8;
+  else                 s += 3;
+  // Mandatory (25 pts)
+  if(d.mand) s += 25;
+  else s += 5;
+  // Safety (max 20 pts)
+  s += Math.round((d.se / 100) * 20);
+  // Healthcare (max 15 pts)
+  s += Math.round((d.he / 100) * 15);
+  // Conflict penalty
+  if(d.cf) s = Math.round(s * 0.45);
+  return Math.min(99, Math.max(1, s));
+}
+
+D.forEach(d => { d.opp = oppScore(d); });
+
+const BC = {se:'#34d399', in:'#38bdf8', he:'#a78bfa', vi:'#fbbf24', no:'#fb923c'};
+
+function tier(s){return s>=85?1:s>=70?2:s>=55?3:s>=35?4:5}
+
+function oppColor(o){
+  if(o>=80)return '#34d399';
+  if(o>=60)return '#38bdf8';
+  if(o>=40)return '#818cf8';
+  return '#6b7280';
+}
+
+function expatLabel(n){
+  if(n===0) return 'None';
+  if(n>=1000) return (n/1000).toFixed(n%1000===0?0:1)+'K';
+  return n.toString();
+}
+
+function makeCard(d){
+  const t = tier(d.sc);
+  const oc = oppColor(d.opp);
+  const isHO = d.opp >= 70 && !d.cf;
+  const tagCls = ['tv','ti','tn','tw'];
+  const tagsHtml = d.tg.map((x,i)=>`<span class="tag ${d.cf&&i===0?'tdanger':tagCls[i%4]}">${x}</span>`).join('');
+  const brs=[
+    {l:'Security', v:d.se, c:BC.se},
+    {l:'Internet',  v:d.in, c:BC.in},
+    {l:'Healthcare',v:d.he, c:BC.he},
+    {l:'Visa/DN',   v:d.vi, c:BC.vi},
+    {l:'Community', v:d.no, c:BC.no},
+  ].map(b=>`<div class="bar-row"><span class="bl">${b.l}</span><div class="bt"><div class="bf" style="width:${b.v}%;background:${b.c}"></div></div><span class="bv">${b.v}</span></div>`).join('');
+  const cc = d.co<1200?'#34d399':d.co<2500?'#fbbf24':'#f87171';
+  const mandPill = d.mand
+    ? `<span class="pill pill-mandatory">✅ Mandatory Ins.</span>`
+    : `<span class="pill pill-optional">○ Voluntary</span>`;
+  const conflictPill = d.cf ? `<span class="pill pill-conflict">⚔️ Conflict Zone</span>` : '';
+  const expPop = d.expat>4999 ? `<span class="pill pill-highpop">👥 ${expatLabel(d.expat)} expats</span>` : `<span class="pill pill-lowpop">👥 ${expatLabel(d.expat)} expats</span>`;
+  const maxExpat = 50000;
+  const expatPct = Math.min(100, Math.round((d.expat / maxExpat) * 100));
+  return `<div class="card t${t} ${d.cf?'conflict-card':isHO?'high-opp':''}"
+    data-region="${d.rg}" data-cost="${d.co}" data-score="${d.sc}"
+    data-security="${d.se}" data-internet="${d.in}" data-health="${d.he}"
+    data-visa="${d.dv?1:0}" data-conflict="${d.cf?1:0}"
+    data-mandatory="${d.mand?1:0}" data-expat="${d.expat}" data-opp="${d.opp}"
+    data-name="${d.nm.toLowerCase()} ${d.cy.toLowerCase()}">
+    <div class="card-header">
+      <div class="rank-flag">
+        <span class="rank">#${d.rk}</span>
+        <span class="flag">${d.fl}</span>
+        <div class="dest-info">
+          <div class="dest-name">${d.nm}</div>
+          <div class="dest-country">${d.cy}</div>
+        </div>
+      </div>
+      <div class="badges">
+        <div class="score-badge sb-main ${d.cf?'danger-badge':''}">
+          <span class="sn">${d.sc}</span>
+          <span class="sl">Score</span>
+        </div>
+        <div class="score-badge sb-opp" style="background:${oc}18;border-color:${oc}44">
+          <span class="sn" style="color:${oc}">${d.opp}</span>
+          <span class="sl" style="color:${oc}99">Opp.</span>
+        </div>
+      </div>
+    </div>
+    <div class="tag-strip">${mandPill}${conflictPill}${expPop}</div>
+    <div class="metrics">
+      <div class="metric"><span class="mi">💸</span><span class="mv" style="color:${cc}">$${d.co.toLocaleString()}</span><span class="ml">Cost/mo</span></div>
+      <div class="metric"><span class="mi">🔒</span><span class="mv">${d.se}/100</span><span class="ml">Security</span></div>
+      <div class="metric"><span class="mi">🏥</span><span class="mv">${d.he}/100</span><span class="ml">Healthcare</span></div>
+      <div class="metric"><span class="mi">☀️</span><span class="mv">${d.we}/100</span><span class="ml">QoL</span></div>
+    </div>
+    <div class="expat-section">
+      <span class="expat-label">Expat base</span>
+      <div class="expat-bar-wrap">
+        <div style="font-size:7.5px;color:rgba(255,255,255,.3);margin-bottom:2px">~${d.expat===0?'None':d.expat.toLocaleString()} nomads/yr 2026</div>
+        <div class="expat-bar-bg"><div class="expat-bar-fill" style="width:${expatPct}%"></div></div>
+      </div>
+      <span class="expat-num">${expatLabel(d.expat)}</span>
+    </div>
+    <div class="bars">${brs}</div>
+    <div class="tags">${tagsHtml}</div>
+    <div class="card-note">${d.nt}</div>
+    <div class="insurer-insight"><p>🏥 <strong>Insurer:</strong> ${d.ins}</p></div>
+  </div>`;
+}
+
+let aReg='all', aQuick='all', aSort='rank';
+
+function sorted(){
+  let a=[...D];
+  if(aSort==='rank')     a.sort((x,y)=>x.rk-y.rk);
+  else if(aSort==='opp') a.sort((x,y)=>y.opp-x.opp);
+  else if(aSort==='expat')a.sort((x,y)=>y.expat-x.expat);
+  else if(aSort==='cost') a.sort((x,y)=>x.co-y.co);
+  else if(aSort==='security') a.sort((x,y)=>y.se-x.se);
+  else if(aSort==='health')   a.sort((x,y)=>y.he-x.he);
+  else if(aSort==='score')    a.sort((x,y)=>y.sc-x.sc);
+  return a;
+}
+
+function renderAll(){
+  document.getElementById('cardGrid').innerHTML = sorted().map(d=>makeCard(d)).join('');
+}
+
+function applyFilters(){
+  const s = document.getElementById('searchInput').value.toLowerCase();
+  let n = 0;
+  document.querySelectorAll('.card').forEach(el=>{
+    let show = true;
+    if(aReg!=='all' && el.dataset.region!==aReg) show=false;
+    if(aQuick==='priority' && (parseInt(el.dataset.opp)<65||el.dataset.conflict==='1')) show=false;
+    if(aQuick==='mandatory' && el.dataset.mandatory!=='1') show=false;
+    if(aQuick==='highpop' && parseInt(el.dataset.expat)<5000) show=false;
+    if(aQuick==='mega' && parseInt(el.dataset.expat)<15000) show=false;
+    if(aQuick==='budget' && parseInt(el.dataset.cost)>=1200) show=false;
+    if(aQuick==='premium' && parseInt(el.dataset.score)<85) show=false;
+    if(aQuick==='safe' && parseInt(el.dataset.security)<80) show=false;
+    if(aQuick==='conflict' && el.dataset.conflict!=='1') show=false;
+    if(s && !el.dataset.name.includes(s)) show=false;
+    el.style.display = show?'':'none';
+    if(show) n++;
+  });
+  document.getElementById('resultsCount').textContent = `${n} countr${n!==1?'ies':'y'} displayed`;
+}
+
+function setF(type, val, btn){
+  if(type==='region'){
+    aReg=val;
+    document.querySelectorAll('#regionBar .fb').forEach(b=>b.classList.remove('active'));
+  } else {
+    aQuick=val;
+    document.querySelectorAll('#quickBar .fb').forEach(b=>b.classList.remove('active'));
+  }
+  btn.classList.add('active');
+  applyFilters();
+}
+
+function sortBy(by, btn){
+  aSort=by;
+  document.querySelectorAll('.sb').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderAll();
+  applyFilters();
+}
+
+renderAll();
+applyFilters();
+</script>
+</body>
+</html>
